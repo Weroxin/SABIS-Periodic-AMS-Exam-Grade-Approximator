@@ -16,6 +16,8 @@
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
     --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --tabs-bg: #e2e8f0;
     --success-bg: #dcfce7;
     --success-text: #166534;
     --success-border: #86efac;
@@ -25,9 +27,38 @@
     --warn-bg: #fef3c7;
     --warn-text: #92400e;
     --warn-border: #fcd34d;
+    --debug-bg: #0f172a;
+    --debug-text: #e2e8f0;
     --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
     --radius: 14px;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: #172554;
+    --primary-border: #1d4ed8;
+    --tabs-bg: #1e293b;
+    --success-bg: #052e16;
+    --success-text: #86efac;
+    --success-border: #166534;
+    --danger-bg: #450a0a;
+    --danger-text: #fca5a5;
+    --danger-border: #991b1b;
+    --warn-bg: #451a03;
+    --warn-text: #fcd34d;
+    --warn-border: #92400e;
+    --debug-bg: #020617;
+    --debug-text: #cbd5e1;
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
   }
 
   * {
@@ -41,10 +72,11 @@
     color: var(--text);
     padding: 28px 16px 48px;
     line-height: 1.45;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .container {
-    max-width: 920px;
+    max-width: 940px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -72,7 +104,7 @@
     color: var(--muted);
   }
 
-  .topbar-badges {
+  .topbar-actions {
     display: flex;
     gap: 8px;
     align-items: center;
@@ -93,11 +125,44 @@
     color: var(--text);
   }
 
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--primary);
+  }
+
+  .icon-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .settings-drawer {
+    display: none;
+  }
+
+  .settings-drawer.open {
+    display: block;
+  }
+
   .tabs-bar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    background: #e2e8f0;
+    background: var(--tabs-bg);
     padding: 5px;
     border-radius: 12px;
   }
@@ -105,7 +170,7 @@
   .tab-btn {
     border: 0;
     background: transparent;
-    padding: 11px 16px;
+    padding: 11px 12px;
     border-radius: 9px;
     font-size: 14px;
     font-weight: 700;
@@ -140,7 +205,7 @@
   .tab-btn.active .tab-score {
     background: var(--primary-soft);
     color: var(--primary);
-    border-color: #bfdbfe;
+    border-color: var(--primary-border);
   }
 
   .card {
@@ -222,7 +287,7 @@
     color: var(--muted);
   }
 
-  input[type="number"] {
+  input[type="number"], select {
     width: 100%;
     padding: 10px 12px;
     border-radius: 10px;
@@ -234,11 +299,16 @@
     transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   }
 
-  input[type="number"]:focus {
+  input[type="number"]:focus, select:focus {
     outline: none;
     background: var(--surface);
     border-color: var(--border-focus);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+  }
+
+  input[readonly] {
+    opacity: 0.78;
+    cursor: not-allowed;
   }
 
   .warning-box {
@@ -295,25 +365,27 @@
   }
 
   .btn-soft:hover {
-    background: #eef2f7;
+    border-color: var(--primary);
   }
 
   .btn-danger {
-    background: #fef2f2;
+    background: var(--danger-bg);
     color: var(--danger-text);
     border: 1px solid var(--danger-border);
   }
 
-  .btn-danger:hover {
-    background: #fee2e2;
-  }
-
   .btn-warn {
-    background: #ffffff;
+    background: var(--surface);
     color: var(--warn-text);
     border: 1px solid var(--warn-border);
     padding: 6px 10px;
     font-size: 12px;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
   }
 
   .divider {
@@ -363,10 +435,6 @@
     user-select: none;
   }
 
-  .partial-head:hover {
-    background: #f1f5f9;
-  }
-
   .partial-head-left {
     display: flex;
     align-items: center;
@@ -400,6 +468,22 @@
 
   .partial-card.open .partial-body {
     display: block;
+  }
+
+  .wq-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .wq-label {
+    font-weight: 800;
+    font-size: 13px;
   }
 
   .mini-stats {
@@ -455,7 +539,7 @@
 
   .preset-btn.active {
     background: var(--primary-soft);
-    border-color: #93c5fd;
+    border-color: var(--primary);
     color: var(--primary);
   }
 
@@ -490,6 +574,12 @@
     color: var(--danger-text);
   }
 
+  .result-tile.info {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+
   .result-label {
     font-size: 12px;
     font-weight: 700;
@@ -509,6 +599,45 @@
     opacity: 0.85;
   }
 
+  .target-banner {
+    margin-top: 16px;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    text-align: center;
+  }
+
+  .target-banner.pass {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+
+  .target-banner.fail {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .target-banner.info {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+
+  .target-main {
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  .target-sub {
+    font-size: 13px;
+    margin-top: 4px;
+    opacity: 0.9;
+  }
+
   .actions-bar {
     display: flex;
     justify-content: space-between;
@@ -522,8 +651,8 @@
     display: none;
     margin-top: 14px;
     padding: 14px;
-    background: #0f172a;
-    color: #e2e8f0;
+    background: var(--debug-bg);
+    color: var(--debug-text);
     border-radius: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 12px;
@@ -535,12 +664,64 @@
     display: block;
   }
 
-  @media (max-width: 700px) {
-    .grid-2, .grid-3, .results-grid {
+  .formula-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .formula-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .formula-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+
+  .formula-math {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    color: var(--text);
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .var-grid strong {
+    color: var(--text);
+  }
+
+  @media (max-width: 720px) {
+    .tabs-bar {
+      grid-template-columns: 1fr;
+    }
+    .grid-2, .grid-3, .results-grid, .var-grid {
       grid-template-columns: 1fr;
     }
     .mini-stats {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .wq-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .wq-label {
+      grid-column: 1 / -1;
     }
   }
 </style>
@@ -552,9 +733,39 @@
       <h1>Exam Grade Approximator</h1>
       <p>Computer MCQ (CA-style &amp; static) + Paper Written section with custom weighting</p>
     </div>
-    <div class="topbar-badges">
-      <div class="pill">Partials (TP): <strong id="tpBadge">0</strong></div>
+    <div class="topbar-actions">
+      <div class="pill">Partials: <strong id="tpBadge">0</strong></div>
       <div class="pill">Ratio: <strong id="ratioBadge">60% / 40%</strong></div>
+      <button type="button" class="icon-btn" id="settingsToggleBtn" onclick="toggleSettings()">Settings</button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()">Dark Mode</button>
+    </div>
+  </div>
+
+  <div class="card settings-drawer" id="settingsDrawer">
+    <div class="section-head">
+      <div>
+        <h2>Grading Settings</h2>
+        <p>Customize the pass threshold and retake weights (saved automatically in your browser).</p>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="resetSettings()">Restore Defaults</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="settingPass">Pass Threshold (%)</label>
+        <input id="settingPass" type="number" min="0" max="100" step="1" value="60" oninput="onSettingsChange()">
+        <span class="hint">Green if at or above this %, red if below</span>
+      </div>
+      <div class="field">
+        <label for="settingCaWeight">CA-Style Retake Weight (%)</label>
+        <input id="settingCaWeight" type="number" min="0" max="100" step="1" value="76" oninput="onSettingsChange()">
+        <span class="hint">Applies to Fixed CA-Style (W) &amp; Partial ACR</span>
+      </div>
+      <div class="field">
+        <label for="settingStaticWeight">Static Retake Weight (%)</label>
+        <input id="settingStaticWeight" type="number" min="0" max="100" step="1" value="60" oninput="onSettingsChange()">
+        <span class="hint">Applies to Fixed 5-option Static (S)</span>
+      </div>
     </div>
   </div>
 
@@ -566,6 +777,10 @@
     <button type="button" class="tab-btn" id="tabBtnWritten" onclick="switchTab('written')">
       <span>Written (Paper)</span>
       <span class="tab-score" id="writtenTabPill">--</span>
+    </button>
+    <button type="button" class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">
+      <span>Target Grade</span>
+      <span class="tab-score" id="targetTabPill">--</span>
     </button>
   </div>
 
@@ -594,7 +809,7 @@
         <div class="field">
           <label for="W">
             <span>Fixed CA-Style Questions (W)</span>
-            <span class="weight-tag">76% retake weight</span>
+            <span class="weight-tag" id="caTag">76% retake weight</span>
           </label>
           <input id="W" type="number" min="0" step="1" placeholder="e.g. 5" oninput="calculate()">
           <span class="hint">Type / drag &amp; drop questions completely fixed on retake</span>
@@ -603,7 +818,7 @@
         <div class="field">
           <label for="S">
             <span>Fixed Static Questions (S)</span>
-            <span class="weight-tag">60% retake weight</span>
+            <span class="weight-tag" id="staticTag">60% retake weight</span>
           </label>
           <input id="S" type="number" min="0" step="1" placeholder="e.g. 3" oninput="calculate()">
           <span class="hint">5-option (A–E) questions fixed on retake</span>
@@ -653,7 +868,7 @@
       <div class="section-head">
         <div>
           <h2>Paper Written Section</h2>
-          <p>Enter the total available marks and the marks you scored on the written paper.</p>
+          <p>Enter total marks and scored marks directly, or build them question-by-question below.</p>
         </div>
       </div>
 
@@ -661,13 +876,13 @@
         <div class="field">
           <label for="writtenTotal">Total Paper Marks</label>
           <input id="writtenTotal" type="number" min="0.5" step="any" placeholder="e.g. 32" oninput="calculate()">
-          <span class="hint">Maximum marks possible on the written exam</span>
+          <span class="hint" id="writtenTotalHint">Maximum marks possible on the written exam</span>
         </div>
 
         <div class="field">
           <label for="writtenScored">Marks Scored</label>
           <input id="writtenScored" type="number" min="0" step="any" placeholder="e.g. 28" oninput="calculate()">
-          <span class="hint">Marks you earned on the written exam</span>
+          <span class="hint" id="writtenScoredHint">Marks you earned on the written exam</span>
         </div>
       </div>
 
@@ -688,6 +903,76 @@
           <div class="stat-label">Written Percentage</div>
           <div class="stat-val" id="statWrittenPct">--</div>
         </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="partials-header">
+        <div>
+          <strong style="font-size:15px">Question-by-Question Counter</strong>
+          <div class="hint">Optional: add written questions to sum scored &amp; total marks automatically</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-soft btn-sm" id="clearWrittenQsBtn" onclick="clearWrittenQuestions()" style="display:none">Clear Questions</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addWrittenQuestion()">+ Add Question</button>
+        </div>
+      </div>
+
+      <div class="partials-list" id="writtenQuestionsList">
+        <div class="partial-empty" id="writtenQuestionEmpty">No individual written questions added. Enter totals above or add questions here.</div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panelTarget">
+      <div class="section-head">
+        <div>
+          <h2>Target Grade Calculator ("What Do I Need?")</h2>
+          <p>Find the exact score or marks needed on one section to reach your target final grade using your current ratio.</p>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="setTargetPreset(60)">60% (Pass)</button>
+        <button type="button" class="preset-btn" onclick="setTargetPreset(75)">75%</button>
+        <button type="button" class="preset-btn" onclick="setTargetPreset(85)">85%</button>
+        <button type="button" class="preset-btn" onclick="setTargetPreset(90)">90%</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="targetMode">What do you want to find?</label>
+          <select id="targetMode" onchange="onTargetModeChange()">
+            <option value="needWritten">Marks needed on Written (Paper)</option>
+            <option value="needMcq">Score needed on MCQ (Computer)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="targetFinal">Target Final Grade (%)</label>
+          <input id="targetFinal" type="number" min="0" max="100" step="any" value="60" oninput="calculateTarget()">
+        </div>
+
+        <div class="field">
+          <label for="targetKnownScore">
+            <span id="targetKnownLabel">Your MCQ Score (%)</span>
+            <button type="button" class="btn btn-soft btn-sm" onclick="pullKnownScore()" style="padding:2px 8px;font-size:11px">Use Current</button>
+          </label>
+          <input id="targetKnownScore" type="number" min="0" max="100" step="any" placeholder="e.g. 82" oninput="calculateTarget()">
+        </div>
+
+        <div class="field">
+          <label for="targetContextVal">
+            <span id="targetContextLabel">Written Total Paper Marks</span>
+            <button type="button" class="btn btn-soft btn-sm" onclick="pullContextValue()" style="padding:2px 8px;font-size:11px">Use Current</button>
+          </label>
+          <input id="targetContextVal" type="number" min="1" step="any" placeholder="e.g. 32" oninput="calculateTarget()">
+        </div>
+      </div>
+
+      <div class="target-banner" id="targetResultBox">
+        <div class="result-label" id="targetResultTitle">Target Requirement</div>
+        <div class="target-main" id="targetResultMain">--</div>
+        <div class="target-sub" id="targetResultSub">Enter your target grade and known section score above</div>
       </div>
     </div>
   </div>
@@ -741,6 +1026,7 @@
     <div class="actions-bar">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn-primary" onclick="calculate()">Recalculate</button>
+        <button type="button" class="btn btn-soft" id="copyBtn" onclick="copySummary()">Copy Summary</button>
         <button type="button" class="btn btn-soft" onclick="toggleDebug()">Toggle Breakdown</button>
       </div>
       <button type="button" class="btn btn-danger" onclick="resetAll()">Reset All</button>
@@ -748,20 +1034,146 @@
 
     <div id="debugBox" class="debug-box"></div>
   </div>
+
+  <div class="card">
+    <div class="section-head" style="margin-bottom:12px">
+      <div>
+        <h2>Grading Formula</h2>
+        <p>Equations and variables used to approximate your score.</p>
+      </div>
+    </div>
+
+    <div class="formula-stack">
+      <div class="formula-item">
+        <div class="formula-title">MCQ (Computer)</div>
+        <div class="formula-math">
+          G<sub>MCQ</sub> = (100 / Q)(Q &minus; M) + (100 / Q)(<span id="fCa1">76</span> / 100)W + (100 / Q)(<span id="fStatic">60</span> / 100)S + &sum;<sub>i=1..TP</sub> [ (100 / Q)(BCR<sub>i</sub> / PQ<sub>i</sub>) + (100 / Q)(<span id="fCa2">76</span> / 100)(ACR<sub>i</sub> / PQ<sub>i</sub>) ]
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-title">Written (Paper)</div>
+        <div class="formula-math">
+          G<sub>Written</sub> = (Marks Scored / Total Marks) &times; 100
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-title">Combined Final Grade</div>
+        <div class="formula-math">
+          G<sub>Final</sub> = G<sub>MCQ</sub>(R<sub>MCQ</sub> / 100) + G<sub>Written</sub>(R<sub>Written</sub> / 100)
+        </div>
+      </div>
+    </div>
+
+    <div class="var-grid">
+      <div><strong>Q:</strong> Total MCQ questions</div>
+      <div><strong>M:</strong> Initial MCQ mistakes (includes W, S &amp; Partials)</div>
+      <div><strong>W:</strong> Fully fixed CA-style questions (<span id="vCa">76</span>%)</div>
+      <div><strong>S:</strong> Fixed static 5-option questions (<span id="vStatic">60</span>%)</div>
+      <div><strong>TP:</strong> Total partial CA-style modules</div>
+      <div><strong>PQ<sub>i</sub>:</strong> Sub-parts in partial module i</div>
+      <div><strong>BCR<sub>i</sub>:</strong> Sub-parts right before retake</div>
+      <div><strong>ACR<sub>i</sub>:</strong> Sub-parts fixed after retake (<span id="vCa2">76</span>%)</div>
+      <div><strong>R<sub>MCQ</sub> / R<sub>Written</sub>:</strong> Section weight percentages (sum to 100%)</div>
+    </div>
+  </div>
 </div>
 
 <script>
   const partialsList = document.getElementById("partialsList");
   const partialEmpty = document.getElementById("partialEmpty");
+  const writtenQuestionsList = document.getElementById("writtenQuestionsList");
+  const writtenQuestionEmpty = document.getElementById("writtenQuestionEmpty");
   const debugBox = document.getElementById("debugBox");
+
   let recommendedMinM = 0;
+  let lastMcqGrade = null;
+  let lastWrittenGrade = null;
+  let lastFinalGrade = null;
+
+  function loadStorage(key, fallback) {
+    try {
+      const val = localStorage.getItem(key);
+      return val === null ? fallback : val;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveStorage(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    const btn = document.getElementById("themeToggleBtn");
+    btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    btn.classList.toggle("active", isDark);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+    saveStorage("sabis_theme", next);
+  }
+
+  function toggleSettings() {
+    const drawer = document.getElementById("settingsDrawer");
+    const btn = document.getElementById("settingsToggleBtn");
+    const isOpen = drawer.classList.toggle("open");
+    btn.classList.toggle("active", isOpen);
+  }
+
+  function getSettings() {
+    const pass = Math.max(0, Math.min(100, parseFloat(document.getElementById("settingPass").value) || 0));
+    const ca = Math.max(0, Math.min(100, parseFloat(document.getElementById("settingCaWeight").value) || 0));
+    const stat = Math.max(0, Math.min(100, parseFloat(document.getElementById("settingStaticWeight").value) || 0));
+    return { pass, ca, stat };
+  }
+
+  function updateSettingsUI() {
+    const { ca, stat } = getSettings();
+    document.getElementById("caTag").textContent = `${ca}% retake weight`;
+    document.getElementById("staticTag").textContent = `${stat}% retake weight`;
+    document.getElementById("fCa1").textContent = ca;
+    document.getElementById("fCa2").textContent = ca;
+    document.getElementById("fStatic").textContent = stat;
+    document.getElementById("vCa").textContent = ca;
+    document.getElementById("vCa2").textContent = ca;
+    document.getElementById("vStatic").textContent = stat;
+  }
+
+  function onSettingsChange() {
+    const passVal = document.getElementById("settingPass").value;
+    const caVal = document.getElementById("settingCaWeight").value;
+    const staticVal = document.getElementById("settingStaticWeight").value;
+    saveStorage("sabis_pass", passVal);
+    saveStorage("sabis_ca", caVal);
+    saveStorage("sabis_static", staticVal);
+    updateSettingsUI();
+    getPartialCards().forEach(updatePartialSummary);
+    calculate();
+  }
+
+  function resetSettings() {
+    document.getElementById("settingPass").value = 60;
+    document.getElementById("settingCaWeight").value = 76;
+    document.getElementById("settingStaticWeight").value = 60;
+    onSettingsChange();
+  }
 
   function switchTab(tab) {
-    const isMcq = tab === "mcq";
-    document.getElementById("tabBtnMcq").classList.toggle("active", isMcq);
-    document.getElementById("tabBtnWritten").classList.toggle("active", !isMcq);
-    document.getElementById("panelMcq").classList.toggle("active", isMcq);
-    document.getElementById("panelWritten").classList.toggle("active", !isMcq);
+    document.getElementById("tabBtnMcq").classList.toggle("active", tab === "mcq");
+    document.getElementById("tabBtnWritten").classList.toggle("active", tab === "written");
+    document.getElementById("tabBtnTarget").classList.toggle("active", tab === "target");
+    document.getElementById("panelMcq").classList.toggle("active", tab === "mcq");
+    document.getElementById("panelWritten").classList.toggle("active", tab === "written");
+    document.getElementById("panelTarget").classList.toggle("active", tab === "target");
   }
 
   function getPartialCards() {
@@ -787,7 +1199,7 @@
           <span class="partial-summary">Click to collapse</span>
         </div>
         <div class="partial-head-right">
-          <button type="button" class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="removePartial(event, this)">Remove</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="removePartial(event, this)">Remove</button>
         </div>
       </div>
       <div class="partial-body">
@@ -850,12 +1262,85 @@
     const bcr = parseFloat(card.querySelector(".p-bcr").value) || 0;
     const acr = parseFloat(card.querySelector(".p-acr").value) || 0;
     const summary = card.querySelector(".partial-summary");
+    const { ca } = getSettings();
     if (pq > 0) {
-      const eff = ((bcr + 0.76 * acr) / pq) * 100;
+      const eff = ((bcr + (ca / 100) * acr) / pq) * 100;
       summary.textContent = `PQ: ${pq}, Before: ${bcr}, After: ${acr} (${eff.toFixed(1)}% of 1 question)`;
     } else {
       summary.textContent = card.classList.contains("open") ? "Click to collapse" : "Click to expand";
     }
+  }
+
+  function getWrittenQuestionRows() {
+    return [...writtenQuestionsList.querySelectorAll(".wq-row")];
+  }
+
+  function addWrittenQuestion() {
+    const rows = getWrittenQuestionRows();
+    const idx = rows.length + 1;
+    const row = document.createElement("div");
+    row.className = "wq-row";
+    row.innerHTML = `
+      <div class="wq-label">Question ${idx}</div>
+      <input class="wq-scored" type="number" min="0" step="any" placeholder="Scored (e.g. 4)" oninput="syncWrittenQuestions()">
+      <input class="wq-total" type="number" min="0.5" step="any" placeholder="Out of (e.g. 5)" oninput="syncWrittenQuestions()">
+      <button type="button" class="btn btn-danger btn-sm" onclick="removeWrittenQuestion(this)">Remove</button>
+    `;
+    writtenQuestionsList.appendChild(row);
+    syncWrittenQuestions();
+  }
+
+  function removeWrittenQuestion(btn) {
+    btn.closest(".wq-row").remove();
+    getWrittenQuestionRows().forEach((row, i) => {
+      row.querySelector(".wq-label").textContent = `Question ${i + 1}`;
+    });
+    syncWrittenQuestions();
+  }
+
+  function clearWrittenQuestions() {
+    getWrittenQuestionRows().forEach(row => row.remove());
+    syncWrittenQuestions();
+  }
+
+  function syncWrittenQuestions() {
+    const rows = getWrittenQuestionRows();
+    const totalInput = document.getElementById("writtenTotal");
+    const scoredInput = document.getElementById("writtenScored");
+    const clearBtn = document.getElementById("clearWrittenQsBtn");
+    const totalHint = document.getElementById("writtenTotalHint");
+    const scoredHint = document.getElementById("writtenScoredHint");
+
+    if (rows.length === 0) {
+      writtenQuestionEmpty.style.display = "block";
+      clearBtn.style.display = "none";
+      totalInput.readOnly = false;
+      scoredInput.readOnly = false;
+      totalHint.textContent = "Maximum marks possible on the written exam";
+      scoredHint.textContent = "Marks you earned on the written exam";
+      calculate();
+      return;
+    }
+
+    writtenQuestionEmpty.style.display = "none";
+    clearBtn.style.display = "inline-flex";
+    totalInput.readOnly = true;
+    scoredInput.readOnly = true;
+    totalHint.textContent = `Auto-summed from ${rows.length} question(s)`;
+    scoredHint.textContent = `Auto-summed from ${rows.length} question(s)`;
+
+    let sumScored = 0;
+    let sumTotal = 0;
+    rows.forEach(row => {
+      const s = parseFloat(row.querySelector(".wq-scored").value);
+      const t = parseFloat(row.querySelector(".wq-total").value);
+      if (!isNaN(s)) sumScored += s;
+      if (!isNaN(t) && t > 0) sumTotal += t;
+    });
+
+    totalInput.value = sumTotal > 0 ? Number(sumTotal.toFixed(2)) : "";
+    scoredInput.value = sumTotal > 0 || sumScored > 0 ? Number(sumScored.toFixed(2)) : "";
+    calculate();
   }
 
   function syncWeights(source) {
@@ -888,7 +1373,7 @@
     const mcqW = parseFloat(document.getElementById("mcqWeight").value) || 0;
     const writtenW = parseFloat(document.getElementById("writtenWeight").value) || 0;
     document.getElementById("ratioBadge").textContent = `${mcqW}% / ${writtenW}%`;
-    document.querySelectorAll(".preset-btn").forEach(btn => {
+    document.querySelectorAll(".preset-btn[data-mcq]").forEach(btn => {
       btn.classList.toggle("active", parseFloat(btn.dataset.mcq) === mcqW && (mcqW + writtenW === 100));
     });
   }
@@ -898,7 +1383,154 @@
     calculate();
   }
 
+  function setTargetPreset(val) {
+    document.getElementById("targetFinal").value = val;
+    calculateTarget();
+  }
+
+  function onTargetModeChange() {
+    const mode = document.getElementById("targetMode").value;
+    const knownLabel = document.getElementById("targetKnownLabel");
+    const contextLabel = document.getElementById("targetContextLabel");
+    const knownInput = document.getElementById("targetKnownScore");
+    const contextInput = document.getElementById("targetContextVal");
+
+    if (mode === "needWritten") {
+      knownLabel.textContent = "Your MCQ Score (%)";
+      contextLabel.textContent = "Written Total Paper Marks";
+      knownInput.placeholder = "e.g. 82";
+      contextInput.placeholder = "e.g. 32";
+    } else {
+      knownLabel.textContent = "Your Written Score (%)";
+      contextLabel.textContent = "Total MCQ Questions (Q)";
+      knownInput.placeholder = "e.g. 87.5";
+      contextInput.placeholder = "e.g. 100";
+    }
+    calculateTarget();
+  }
+
+  function pullKnownScore() {
+    const mode = document.getElementById("targetMode").value;
+    const targetInput = document.getElementById("targetKnownScore");
+    if (mode === "needWritten" && lastMcqGrade !== null) {
+      targetInput.value = Number(lastMcqGrade.toFixed(2));
+    } else if (mode === "needMcq" && lastWrittenGrade !== null) {
+      targetInput.value = Number(lastWrittenGrade.toFixed(2));
+    }
+    calculateTarget();
+  }
+
+  function pullContextValue() {
+    const mode = document.getElementById("targetMode").value;
+    const contextInput = document.getElementById("targetContextVal");
+    if (mode === "needWritten") {
+      const wt = parseFloat(document.getElementById("writtenTotal").value);
+      if (!isNaN(wt) && wt > 0) contextInput.value = wt;
+    } else {
+      const q = parseFloat(document.getElementById("Q").value);
+      if (!isNaN(q) && q > 0) contextInput.value = q;
+    }
+    calculateTarget();
+  }
+
+  function calculateTarget() {
+    const mode = document.getElementById("targetMode").value;
+    const targetRaw = document.getElementById("targetFinal").value;
+    const knownRaw = document.getElementById("targetKnownScore").value;
+    const contextRaw = document.getElementById("targetContextVal").value;
+
+    const target = parseFloat(targetRaw);
+    const known = parseFloat(knownRaw);
+    const contextVal = parseFloat(contextRaw);
+
+    const mcqWeight = parseFloat(document.getElementById("mcqWeight").value) || 0;
+    const writtenWeight = parseFloat(document.getElementById("writtenWeight").value) || 0;
+
+    const box = document.getElementById("targetResultBox");
+    const main = document.getElementById("targetResultMain");
+    const sub = document.getElementById("targetResultSub");
+    const pill = document.getElementById("targetTabPill");
+
+    box.classList.remove("pass", "fail", "info");
+
+    if (targetRaw === "" || isNaN(target) || knownRaw === "" || isNaN(known)) {
+      main.textContent = "--";
+      sub.textContent = `Enter your target final % and known score (using ${mcqWeight}% MCQ / ${writtenWeight}% Written)`;
+      pill.textContent = "--";
+      return;
+    }
+
+    const rMcq = mcqWeight / 100;
+    const rWritten = writtenWeight / 100;
+
+    if (mode === "needWritten") {
+      if (rWritten <= 0) {
+        box.classList.add("info");
+        main.textContent = "Written weight is 0%";
+        sub.textContent = "Increase Written Weight below to calculate marks needed on the written paper.";
+        pill.textContent = "0% wt";
+        return;
+      }
+      const neededPct = (target - known * rMcq) / rWritten;
+      const hasMarks = !isNaN(contextVal) && contextVal > 0;
+      const neededMarks = hasMarks ? (neededPct / 100) * contextVal : null;
+
+      if (neededPct <= 0) {
+        box.classList.add("pass");
+        main.textContent = hasMarks ? `0 / ${contextVal} marks (0.00%)` : "0.00% needed";
+        sub.textContent = `Target of ${target}% is already guaranteed with your ${known.toFixed(2)}% MCQ score!`;
+        pill.textContent = "0%";
+      } else if (neededPct > 100) {
+        const maxPossible = known * rMcq + 100 * rWritten;
+        box.classList.add("fail");
+        main.textContent = hasMarks ? `${neededMarks.toFixed(2)} / ${contextVal} (${neededPct.toFixed(2)}%)` : `${neededPct.toFixed(2)}% needed`;
+        sub.textContent = `Not reachable (requires over 100%). Max possible with 100% Written is ${maxPossible.toFixed(2)}%.`;
+        pill.textContent = ">100%";
+      } else {
+        box.classList.add("info");
+        main.textContent = hasMarks ? `${neededMarks.toFixed(2)} / ${contextVal} marks (${neededPct.toFixed(2)}%)` : `${neededPct.toFixed(2)}% needed`;
+        sub.textContent = `Using ${mcqWeight}% MCQ / ${writtenWeight}% Written ratio to reach ${target}% final.`;
+        pill.textContent = hasMarks ? `${neededMarks.toFixed(1)}/${contextVal}` : `${neededPct.toFixed(1)}%`;
+      }
+    } else {
+      if (rMcq <= 0) {
+        box.classList.add("info");
+        main.textContent = "MCQ weight is 0%";
+        sub.textContent = "Increase MCQ Weight below to calculate score needed on MCQ.";
+        pill.textContent = "0% wt";
+        return;
+      }
+      const neededPct = (target - known * rWritten) / rMcq;
+      const hasQ = !isNaN(contextVal) && contextVal > 0;
+      const maxMistakesNoRetake = hasQ ? Math.floor(contextVal * (1 - neededPct / 100)) : null;
+
+      if (neededPct <= 0) {
+        box.classList.add("pass");
+        main.textContent = "0.00% needed";
+        sub.textContent = `Target of ${target}% is already guaranteed with your ${known.toFixed(2)}% Written score!`;
+        pill.textContent = "0%";
+      } else if (neededPct > 100) {
+        const maxPossible = 100 * rMcq + known * rWritten;
+        box.classList.add("fail");
+        main.textContent = `${neededPct.toFixed(2)}% needed`;
+        sub.textContent = `Not reachable (requires over 100%). Max possible with 100% MCQ is ${maxPossible.toFixed(2)}%.`;
+        pill.textContent = ">100%";
+      } else {
+        box.classList.add("info");
+        main.textContent = `${neededPct.toFixed(2)}% needed on MCQ`;
+        sub.textContent = hasQ
+          ? `Up to ~${Math.max(0, maxMistakesNoRetake)} mistake(s) out of ${contextVal} questions (without retakes).`
+          : `Using ${mcqWeight}% MCQ / ${writtenWeight}% Written ratio to reach ${target}% final.`;
+        pill.textContent = `${neededPct.toFixed(1)}%`;
+      }
+    }
+  }
+
   function calculate() {
+    const { pass, ca, stat } = getSettings();
+    const caFrac = ca / 100;
+    const staticFrac = stat / 100;
+
     const qRaw = document.getElementById("Q").value;
     const Q = parseFloat(qRaw);
     const M = parseFloat(document.getElementById("M").value) || 0;
@@ -948,9 +1580,9 @@
           if (bcr + acr > pq) {
             partialOverflow = true;
           }
-          const partVal = (100 / Q) * (bcr / pq) + (100 / Q) * 0.76 * (acr / pq);
+          const partVal = (100 / Q) * (bcr / pq) + (100 / Q) * caFrac * (acr / pq);
           partialCredit += partVal;
-          partialLogs.push(`Partial ${idx}: (100/${Q})*(${bcr}/${pq}) + (100/${Q})*0.76*(${acr}/${pq}) = +${partVal.toFixed(2)}%`);
+          partialLogs.push(`Partial ${idx}: (100/${Q})*(${bcr}/${pq}) + (100/${Q})*${caFrac}*(${acr}/${pq}) = +${partVal.toFixed(2)}%`);
         } else {
           partialLogs.push(`Partial ${idx}: PQ not set (0% added)`);
         }
@@ -974,15 +1606,15 @@
       document.getElementById("statUnfixed").textContent = unfixed;
 
       const baseScore = (100 / Q) * (Q - M);
-      const wScore = (100 / Q) * 0.76 * W;
-      const sScore = (100 / Q) * 0.60 * S;
+      const wScore = (100 / Q) * caFrac * W;
+      const sScore = (100 / Q) * staticFrac * S;
       mcqGrade = baseScore + wScore + sScore + partialCredit;
 
       debugLines.push("=== MCQ SECTION ===");
       debugLines.push(`Q = ${Q}, M = ${M}, W = ${W}, S = ${S}, TP = ${TP}`);
       debugLines.push(`1st-try correct: (100/${Q}) * (${Q} - ${M}) = ${baseScore.toFixed(2)}%`);
-      debugLines.push(`Fixed CA-style (76%): (100/${Q}) * 0.76 * ${W} = +${wScore.toFixed(2)}%`);
-      debugLines.push(`Fixed Static (60%): (100/${Q}) * 0.60 * ${S} = +${sScore.toFixed(2)}%`);
+      debugLines.push(`Fixed CA-style (${ca}%): (100/${Q}) * ${caFrac} * ${W} = +${wScore.toFixed(2)}%`);
+      debugLines.push(`Fixed Static (${stat}%): (100/${Q}) * ${staticFrac} * ${S} = +${sScore.toFixed(2)}%`);
       partialLogs.forEach(l => debugLines.push(l));
       debugLines.push(`MCQ Total = ${mcqGrade.toFixed(2)}%`);
     }
@@ -1022,6 +1654,9 @@
       document.getElementById("statWrittenPct").textContent = "--";
     }
 
+    lastMcqGrade = mcqGrade;
+    lastWrittenGrade = writtenGrade;
+
     const mcqWeight = parseFloat(document.getElementById("mcqWeight").value) || 0;
     const writtenWeight = parseFloat(document.getElementById("writtenWeight").value) || 0;
 
@@ -1039,7 +1674,7 @@
       const txt = `${mcqGrade.toFixed(2)}%`;
       mcqTabPill.textContent = txt;
       document.getElementById("mcqResultVal").textContent = txt;
-      mcqTile.classList.add(mcqGrade >= 60 ? "pass" : "fail");
+      mcqTile.classList.add(mcqGrade >= pass ? "pass" : "fail");
     } else {
       mcqTabPill.textContent = "--";
       document.getElementById("mcqResultVal").textContent = "--";
@@ -1050,7 +1685,7 @@
       const txt = `${writtenGrade.toFixed(2)}%`;
       writtenTabPill.textContent = txt;
       document.getElementById("writtenResultVal").textContent = txt;
-      writtenTile.classList.add(writtenGrade >= 60 ? "pass" : "fail");
+      writtenTile.classList.add(writtenGrade >= pass ? "pass" : "fail");
     } else {
       writtenTabPill.textContent = "--";
       document.getElementById("writtenResultVal").textContent = "--";
@@ -1060,13 +1695,13 @@
     let finalGrade = null;
     if (mcqWeight === 100 && writtenWeight === 0 && mcqGrade !== null) {
       finalGrade = mcqGrade;
-      document.getElementById("finalResultSub").textContent = "100% MCQ mode";
+      document.getElementById("finalResultSub").textContent = `100% MCQ mode (Pass >= ${pass}%)`;
     } else if (writtenWeight === 100 && mcqWeight === 0 && writtenGrade !== null) {
       finalGrade = writtenGrade;
-      document.getElementById("finalResultSub").textContent = "100% Written mode";
+      document.getElementById("finalResultSub").textContent = `100% Written mode (Pass >= ${pass}%)`;
     } else if (mcqGrade !== null && writtenGrade !== null) {
       finalGrade = (mcqGrade * (mcqWeight / 100)) + (writtenGrade * (writtenWeight / 100));
-      document.getElementById("finalResultSub").textContent = `${mcqWeight}% MCQ + ${writtenWeight}% Written`;
+      document.getElementById("finalResultSub").textContent = `${mcqWeight}% MCQ + ${writtenWeight}% Written (Pass >= ${pass}%)`;
       debugLines.push("");
       debugLines.push("=== COMBINED GRADE ===");
       debugLines.push(`(${mcqGrade.toFixed(2)}% * ${mcqWeight / 100}) + (${writtenGrade.toFixed(2)}% * ${writtenWeight / 100}) = ${finalGrade.toFixed(2)}%`);
@@ -1079,14 +1714,76 @@
             : "Waiting for Written section (or choose 100% MCQ Only)";
     }
 
+    lastFinalGrade = finalGrade;
+
     if (finalGrade !== null) {
       document.getElementById("finalResultVal").textContent = `${finalGrade.toFixed(2)}%`;
-      finalTile.classList.add(finalGrade >= 60 ? "pass" : "fail");
+      finalTile.classList.add(finalGrade >= pass ? "pass" : "fail");
     } else {
       document.getElementById("finalResultVal").textContent = "--";
     }
 
     debugBox.textContent = debugLines.length > 0 ? debugLines.join("\n") : "Enter exam values to inspect the calculation breakdown.";
+    calculateTarget();
+  }
+
+  function copySummary() {
+    const { pass } = getSettings();
+    const mcqWeight = parseFloat(document.getElementById("mcqWeight").value) || 0;
+    const writtenWeight = parseFloat(document.getElementById("writtenWeight").value) || 0;
+    const wTotal = document.getElementById("writtenTotal").value;
+    const wScored = document.getElementById("writtenScored").value;
+
+    const lines = ["SABIS Exam Grade Estimate"];
+    if (lastMcqGrade !== null) {
+      lines.push(`MCQ (Computer): ${lastMcqGrade.toFixed(2)}% (Weight: ${mcqWeight}%)`);
+    } else {
+      lines.push("MCQ (Computer): --");
+    }
+
+    if (lastWrittenGrade !== null) {
+      lines.push(`Written (Paper): ${wScored}/${wTotal} = ${lastWrittenGrade.toFixed(2)}% (Weight: ${writtenWeight}%)`);
+    } else {
+      lines.push("Written (Paper): --");
+    }
+
+    if (lastFinalGrade !== null) {
+      const status = lastFinalGrade >= pass ? "PASS" : "BELOW PASS";
+      lines.push(`Combined Final Grade: ${lastFinalGrade.toFixed(2)}% (${status}, Pass >= ${pass}%)`);
+    } else {
+      lines.push("Combined Final Grade: --");
+    }
+
+    const text = lines.join("\n");
+    const btn = document.getElementById("copyBtn");
+
+    function showCopied() {
+      const original = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = original;
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+    } else {
+      fallbackCopy(text, showCopied);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch (e) {}
+    document.body.removeChild(ta);
   }
 
   function toggleDebug() {
@@ -1103,16 +1800,28 @@
     document.getElementById("S").value = "";
     document.getElementById("writtenTotal").value = "";
     document.getElementById("writtenScored").value = "";
+    document.getElementById("targetKnownScore").value = "";
+    document.getElementById("targetContextVal").value = "";
     getPartialCards().forEach(card => card.remove());
+    clearWrittenQuestions();
     applyRatioPreset(60);
     updateEmptyState();
     debugBox.classList.remove("visible");
     calculate();
   }
 
-  updateEmptyState();
-  updateRatioUI();
-  calculate();
+  (function init() {
+    const savedTheme = loadStorage("sabis_theme", "light");
+    applyTheme(savedTheme);
+    document.getElementById("settingPass").value = loadStorage("sabis_pass", "60");
+    document.getElementById("settingCaWeight").value = loadStorage("sabis_ca", "76");
+    document.getElementById("settingStaticWeight").value = loadStorage("sabis_static", "60");
+    updateSettingsUI();
+    updateEmptyState();
+    updateRatioUI();
+    onTargetModeChange();
+    calculate();
+  })();
 </script>
 </body>
 </html>
